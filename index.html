@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Rose Day for My Love</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body and background */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f0f0;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Header */
+        header {
+            background-color: #f5a5b8;
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.2rem;
+        }
+
+        /* Special Message Section */
+        .message {
+            margin-top: 30px;
+            background-color: #ffdfdf;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Rose Image */
+        .rose-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        /* Countdown Section */
+        .countdown {
+            margin-top: 30px;
+            background-color: #f5a5b8;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 40px;
+            font-size: 1.1rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Happy Rose Day, My Love!</h1>
+            <p>Your love makes my world bloom with happiness.</p>
+        </header>
+        
+        <section class="message">
+            <h2>Your Special Rose:</h2>
+            <p>Roses symbolize my love for you. Every moment with you is precious, and I promise to always cherish you.</p>
+        </section>
+
+        <section class="rose-image">
+            <img src="rose.jpg" alt="Rose" id="roseImage">
+        </section>
+
+        <section class="countdown">
+            <h3>Counting the Moments until I see you!</h3>
+            <div id="countdown"></div>
+        </section>
+
+        <footer>
+            <p>With all my love, [SNEHA]</p>
+        </footer>
+    </div>
+
+    <script>
+        // Set the date we're counting down to
+        var countDownDate = new Date("Apr 2, 2026 00:00:00").getTime();
+
+        // Update the countdown every 1 second
+        var x = setInterval(function() {
+
+            // Get the current date and time
+            var now = new Date().getTime();
+
+            // Find the time difference
+            var distance = countDownDate - now;
+
+            // Calculate time remaining in days, hours, minutes, and seconds
+            var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Display the result
+            document.getElementById("countdown").innerHTML = days + "d " + hours + "h "
+            + minutes + "m " + seconds + "s ";
+
+            // If the countdown is finished, write some text
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown").innerHTML = "It's time to celebrate Rose Day with you!";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
